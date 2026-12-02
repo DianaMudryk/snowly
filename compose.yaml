@@ -1,0 +1,30 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DJANGO_DEBUG: "1"
+      SNOWLY_DEMO: "1"
+      POSTGRES_DB: snowly
+      POSTGRES_USER: snowly
+      POSTGRES_PASSWORD: local-demo-only
+      POSTGRES_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: snowly
+      POSTGRES_USER: snowly
+      POSTGRES_PASSWORD: local-demo-only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U snowly -d snowly"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - snowly_data:/var/lib/postgresql/data
+volumes:
+  snowly_data:

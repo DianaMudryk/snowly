@@ -1,0 +1,1 @@
+<section class="panel pad"><h2>Навчальна активність</h2><p class="fine">Кількість спроб виконання завдань за останні 7 днів</p><div class="activity-chart">{% for item in activity %}<div class="chart-col"><strong>{{ item.count }}</strong><div class="chart-track"><span style="height:{{ item.height }}%"></span></div><small>{{ item.day }}</small></div>{% endfor %}</div></section>

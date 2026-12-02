@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<a class="back" href="{{ back_url }}">← Назад</a><div class="dash-heading"><h1>{{ title }}</h1></div><section class="panel pad narrow"><form method="post" class="form-stack">{% csrf_token %}{{ form.as_p }}<button class="button" type="submit">Зберегти</button></form></section>{% endblock %}
